@@ -8,6 +8,7 @@ async function loadPublicReservationSettings() {
     const termsError = document.querySelector('[data-public-terms-error]');
     const additionalInfoError = document.querySelector('[data-additional-info-error]');
     const additionalInfoContainer = document.querySelector('[data-additional-info]');
+    const additionalInfoSection = document.querySelector('[data-additional-info-section]');
     const scriptUrl = window.ST_PATRICKS_CONFIG?.googleAppsScriptUrl;
 
     if (!row || !link || !number || !phoneError) return;
@@ -19,6 +20,7 @@ async function loadPublicReservationSettings() {
     if (termsError) termsError.hidden = true;
     if (additionalInfoError) additionalInfoError.hidden = true;
     if (additionalInfoContainer) additionalInfoContainer.hidden = true;
+    if (additionalInfoSection) additionalInfoSection.hidden = false;
 
     let termsLoaded = false;
     let additionalInfoLoaded = false;
@@ -39,8 +41,9 @@ async function loadPublicReservationSettings() {
         renderPublicTerms(settings);
         termsLoaded = true;
 
-        additionalInfoLoaded = renderPublicAdditionalInfo(settings.additionalInfo);
-        if (additionalInfoError) additionalInfoError.hidden = additionalInfoLoaded;
+        renderPublicAdditionalInfo(settings.additionalInfo);
+        additionalInfoLoaded = true;
+        if (additionalInfoError) additionalInfoError.hidden = true;
 
         const phone = String(settings.servicePhone || '').trim();
         const telephoneUri = phone.replace(/[^\d+]/g, '');
@@ -67,14 +70,18 @@ function renderPublicAdditionalInfo(info) {
     const container = document.querySelector('[data-additional-info]');
     if (!container) return false;
 
-    let hasContent = false;
-    container.querySelectorAll('[data-additional-info-line]').forEach(line => {
-        const value = String(info?.[line.dataset.additionalInfoLine] || '').trim();
+    const lines = Array.isArray(info)
+        ? info.map(line => String(line || '').trim()).filter(Boolean)
+        : [];
+    container.replaceChildren(...lines.map(value => {
+        const line = document.createElement('p');
         line.textContent = value;
-        line.hidden = !value;
-        hasContent = hasContent || Boolean(value);
-    });
+        return line;
+    }));
+    const hasContent = lines.length > 0;
     container.hidden = !hasContent;
+    const section = document.querySelector('[data-additional-info-section]');
+    if (section) section.hidden = !hasContent;
     return hasContent;
 }
 

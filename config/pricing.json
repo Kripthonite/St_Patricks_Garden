@@ -15,7 +15,8 @@
   "reservationSettings": {
     "paymentDeadlineDays": 3,
     "minimumAdvanceDays": 0,
-    "advanceMode": "calendar_days"
+    "advanceMode": "calendar_days",
+    "maxGuests": 300
   },
   "drinks": [
     { "id": "superbock-keg-30l", "name": "Super Bock", "variants": [{ "unit": "30L keg", "price": 145 }], "showInMenu": true, "showInEventPricing": true },

@@ -13,7 +13,7 @@ let pricing = {
     bundles: [],
     drinks: [],
     minimumBookingHours: 3,
-    reservationSettings: { workingHoursStart: 8, workingHoursEnd: 20 }
+    reservationSettings: { workingHoursStart: 8, workingHoursEnd: 20, maxGuests: 300 }
 };
 const siteDateLocale = () => window.getSiteLocale?.() === 'pt' ? 'pt-PT' : 'en-GB';
 
@@ -74,6 +74,25 @@ async function loadPricing() {
             status.className = 'form-status error';
         }
     }
+}
+
+function syncGuestLimit() {
+    const input = document.querySelector('#reservationForm [name="guests"]');
+    const maximum = Number(pricing.reservationSettings?.maxGuests || 300);
+    if (!input) return maximum;
+
+    input.max = String(maximum);
+    const hint = document.getElementById('guestLimitHint');
+    if (hint) hint.textContent = t('maximumGuestsHint', { max: maximum });
+
+    const guests = Number(input.value);
+    const message = input.value && (!Number.isInteger(guests) || guests < 1)
+        ? t('invalidGuestCount')
+        : input.value && guests > maximum
+            ? t('maximumGuestsError', { max: maximum })
+            : '';
+    input.setCustomValidity(message);
+    return maximum;
 }
 
 function renderServices() {
@@ -366,6 +385,15 @@ async function submitReservation(event) {
     const payload = Object.fromEntries(new FormData(form).entries());
     payload.guests = Number(payload.guests);
     payload.locale = window.getSiteLocale?.() || 'en';
+    const maximumGuests = syncGuestLimit();
+    if (!Number.isInteger(payload.guests) || payload.guests < 1 || payload.guests > maximumGuests) {
+        status.textContent = payload.guests > maximumGuests
+            ? t('maximumGuestsError', { max: maximumGuests })
+            : t('invalidGuestCount');
+        status.className = 'form-status error';
+        form.elements.guests.reportValidity();
+        return;
+    }
     if (payload.serviceSelectionMode === 'bundle' && !payload.bundleId) {
         status.textContent = t('chooseBundle');
         status.className = 'form-status error';
@@ -609,6 +637,7 @@ function updateEstimate() {
     const form = document.getElementById('reservationForm');
     const target = document.getElementById('estimateTotal');
     if (!form || !target) return;
+    syncGuestLimit();
     const estimate = calculateEstimate(Object.fromEntries(new FormData(form).entries()));
     target.textContent = `${estimate.total.toFixed(2)} €`;
     document.getElementById('estimateHours').textContent = `${estimate.hours.toFixed(1)} ${t('hoursShort')}`;

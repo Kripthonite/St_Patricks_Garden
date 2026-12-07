@@ -110,7 +110,7 @@
                     <label><span data-i18n="name"></span><input name="name" required autocomplete="name"></label>
                     <label><span data-i18n="email"></span><input name="email" type="email" required autocomplete="email"></label>
                     <label><span data-i18n="phone"></span><input name="phone" required autocomplete="tel"></label>
-                    <label><span data-i18n="expectedGuests"></span><input name="guests" type="number" min="1" max="300" required></label>
+                    <label><span data-i18n="expectedGuests"></span><input name="guests" type="number" min="1" max="300" aria-describedby="guestLimitHint" required><small id="guestLimitHint"></small></label>
                     <label><span data-i18n="date"></span><input id="reservationDate" name="date" type="date" required readonly></label>
                     <label><span data-i18n="startTime"></span><input id="startTime" name="startTime" type="time" min="08:00" max="23:59" required readonly></label>
                     <label><span data-i18n="endTime"></span><input id="endTime" name="endTime" type="time" min="00:00" max="23:59" required readonly></label>

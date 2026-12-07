@@ -6,27 +6,43 @@ async function loadPublicReservationSettings() {
     const number = document.querySelector('[data-service-phone]');
     const phoneError = document.querySelector('[data-service-phone-error]');
     const termsError = document.querySelector('[data-public-terms-error]');
+    const additionalInfoError = document.querySelector('[data-additional-info-error]');
+    const additionalInfoContainer = document.querySelector('[data-additional-info]');
     const scriptUrl = window.ST_PATRICKS_CONFIG?.googleAppsScriptUrl;
 
     if (!row || !link || !number || !phoneError) return;
 
+    row.hidden = true;
+    number.textContent = '';
+    link.removeAttribute('href');
+    phoneError.hidden = true;
+    if (termsError) termsError.hidden = true;
+    if (additionalInfoError) additionalInfoError.hidden = true;
+    if (additionalInfoContainer) additionalInfoContainer.hidden = true;
+
     let termsLoaded = false;
+    let additionalInfoLoaded = false;
     try {
         await window.whenSiteLocaleReady?.();
         if (!scriptUrl) throw new Error('Google Apps Script URL is not configured.');
 
         const endpoint = new URL(scriptUrl);
         endpoint.searchParams.set('action', 'pricing');
+        endpoint.searchParams.set('lang', window.getSiteLocale?.() || 'pt');
         const response = await fetch(endpoint);
         const data = await response.json();
         if (!response.ok || !data.ok) {
             throw new Error(data.error || 'Could not load public pricing settings.');
         }
 
-        renderPublicTerms(data.pricing?.reservationSettings || {});
+        const settings = data.pricing?.reservationSettings || {};
+        renderPublicTerms(settings);
         termsLoaded = true;
 
-        const phone = String(data.pricing?.reservationSettings?.servicePhone || '').trim();
+        additionalInfoLoaded = renderPublicAdditionalInfo(settings.additionalInfo);
+        if (additionalInfoError) additionalInfoError.hidden = additionalInfoLoaded;
+
+        const phone = String(settings.servicePhone || '').trim();
         const telephoneUri = phone.replace(/[^\d+]/g, '');
         if (!/^\+?\d{7,15}$/.test(telephoneUri)) {
             throw new Error('The configured service phone number is invalid.');
@@ -35,11 +51,31 @@ async function loadPublicReservationSettings() {
         link.href = `tel:${telephoneUri}`;
         number.textContent = phone;
         row.hidden = false;
+        phoneError.hidden = true;
     } catch (error) {
         console.error('Could not load public reservation settings.', error);
+        row.hidden = true;
+        number.textContent = '';
+        link.removeAttribute('href');
         phoneError.hidden = false;
         if (!termsLoaded && termsError) termsError.hidden = false;
+        if (!additionalInfoLoaded && additionalInfoError) additionalInfoError.hidden = false;
     }
+}
+
+function renderPublicAdditionalInfo(info) {
+    const container = document.querySelector('[data-additional-info]');
+    if (!container) return false;
+
+    let hasContent = false;
+    container.querySelectorAll('[data-additional-info-line]').forEach(line => {
+        const value = String(info?.[line.dataset.additionalInfoLine] || '').trim();
+        line.textContent = value;
+        line.hidden = !value;
+        hasContent = hasContent || Boolean(value);
+    });
+    container.hidden = !hasContent;
+    return hasContent;
 }
 
 function renderPublicTerms(settings) {

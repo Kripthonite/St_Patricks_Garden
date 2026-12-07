@@ -33,10 +33,13 @@
                 </div>
                 <div class="additional-section">
                     <h2 data-i18n="additionalTitle"></h2>
-                    <p data-i18n="openingHours"></p>
-                    <p data-i18n="happyHour"></p>
-                    <p data-i18n="liveMusic"></p>
-                    <p data-i18n="specialEvents"></p>
+                    <div data-additional-info hidden>
+                        <p data-additional-info-line="openingHours"></p>
+                        <p data-additional-info-line="happyHour"></p>
+                        <p data-additional-info-line="liveMusic"></p>
+                        <p data-additional-info-line="specialEvents"></p>
+                    </div>
+                    <p data-additional-info-error data-i18n="additionalInfoUnavailable" role="status" hidden></p>
                 </div>
             </div>
             <div class="card card-contact" data-public-terms hidden>

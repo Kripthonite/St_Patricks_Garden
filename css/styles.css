@@ -441,7 +441,7 @@ header nav a.garden-nav-link:focus-visible {
 
 .contact-section p[hidden],
 .additional-section p[hidden] {
-    display: none;
+    display: none !important;
 }
 
 .card-contact a {

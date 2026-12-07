@@ -1,0 +1,28 @@
+{
+  "spaceHourlyRate": 75,
+  "minimumBookingHours": 3,
+  "services": [
+    { "id": "catering", "name": "Catering", "pricingMode": "per_person", "price": 18, "active": true },
+    { "id": "dj", "name": "DJ", "pricingMode": "fixed", "price": 300, "active": true },
+    { "id": "soundSystem", "name": "Sistema de som", "pricingMode": "fixed", "price": 80, "active": true },
+    { "id": "cleaning", "name": "Limpeza", "pricingMode": "fixed", "price": 50, "active": true }
+  ],
+  "bundles": [],
+  "categories": [
+    { "id": "general", "name": "Geral", "active": true, "order": 0 }
+  ],
+  "unitTypes": ["unidade", "30L keg", "bottle"],
+  "reservationSettings": {
+    "paymentDeadlineDays": 3,
+    "minimumAdvanceDays": 0,
+    "advanceMode": "calendar_days"
+  },
+  "drinks": [
+    { "id": "superbock-keg-30l", "name": "Super Bock", "variants": [{ "unit": "30L keg", "price": 145 }], "showInMenu": true, "showInEventPricing": true },
+    { "id": "guinness-keg-30l", "name": "Guinness", "variants": [{ "unit": "30L keg", "price": 195 }, { "unit": "bottle", "price": 32 }], "showInMenu": true, "showInEventPricing": true },
+    { "id": "wine-house-bottle", "name": "House wine", "variants": [{ "unit": "bottle", "price": 12 }], "showInMenu": true, "showInEventPricing": true },
+    { "id": "sparkling-water", "name": "Sparkling water", "variants": [{ "unit": "bottle", "price": 2 }], "showInMenu": true, "showInEventPricing": true },
+    { "id": "jameson-bottle", "name": "Jameson", "variants": [{ "unit": "bottle", "price": 32 }], "showInMenu": true, "showInEventPricing": true },
+    { "id": "baileys-bottle", "name": "Baileys", "variants": [{ "unit": "bottle", "price": 28 }], "showInMenu": true, "showInEventPricing": true }
+  ]
+}

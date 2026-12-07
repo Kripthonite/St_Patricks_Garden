@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 80">
+    <style>
+        @keyframes vine-grow { to { stroke-dashoffset: 0; } }
+        @keyframes vine-pop { to { transform: scale(1); } }
+        @keyframes vine-sway {
+            0%, 100% { rotate: -6deg; }
+            50% { rotate: 6deg; }
+        }
+        .stem {
+            fill: none;
+            stroke: #4f8a5b;
+            stroke-width: 2.2;
+            stroke-linecap: round;
+            stroke-dasharray: 1;
+            stroke-dashoffset: 1;
+            animation: vine-grow 1.6s cubic-bezier(.4, 0, .2, 1) .3s forwards;
+        }
+        .leaf, .bloom {
+            transform-box: fill-box;
+            transform-origin: center;
+            transform: scale(0);
+            animation: vine-pop .6s cubic-bezier(.34, 1.56, .64, 1) var(--d) forwards;
+        }
+        .bloom {
+            animation:
+                vine-pop .6s cubic-bezier(.34, 1.56, .64, 1) var(--d) forwards,
+                vine-sway 5s ease-in-out calc(var(--d) + .6s) infinite;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .stem { animation: none; stroke-dashoffset: 0; }
+            .leaf, .bloom { animation: none; transform: scale(1); }
+        }
+    </style>
+    <defs>
+        <symbol id="flower" viewBox="0 0 20 20">
+            <g fill="#f1c3a6" stroke="#d99a78" stroke-width=".4">
+                <circle cx="10" cy="4.5" r="4.2"/>
+                <circle cx="15.2" cy="8.3" r="4.2"/>
+                <circle cx="13.2" cy="14.4" r="4.2"/>
+                <circle cx="6.8" cy="14.4" r="4.2"/>
+                <circle cx="4.8" cy="8.3" r="4.2"/>
+            </g>
+            <circle cx="10" cy="10" r="2.6" fill="#c62828"/>
+        </symbol>
+        <symbol id="leaf" viewBox="0 0 16 8">
+            <path d="M0 4C4-1 11-1 16 4 11 9 4 9 0 4Z" fill="#5a9a68"/>
+        </symbol>
+    </defs>
+    <path class="stem" pathLength="1" d="M20 24C36 34 50 22 66 32S84 40 80 56C77 66 66 66 68 58"/>
+    <g class="leaf" style="--d:1s"><use href="#leaf" x="28" y="22" width="13" height="7" transform="rotate(-35 28 22)"/></g>
+    <g class="leaf" style="--d:1.2s"><use href="#leaf" x="48" y="30" width="13" height="7" transform="rotate(40 48 30)"/></g>
+    <g class="leaf" style="--d:1.5s"><use href="#leaf" x="78" y="40" width="13" height="7" transform="rotate(70 78 40)"/></g>
+    <g class="bloom" style="--d:1.3s"><use href="#flower" x="22" y="14" width="16" height="16"/></g>
+    <g class="bloom" style="--d:1.6s"><use href="#flower" x="58" y="22" width="14" height="14"/></g>
+    <g class="bloom" style="--d:1.9s"><use href="#flower" x="72" y="50" width="16" height="16"/></g>
+</svg>

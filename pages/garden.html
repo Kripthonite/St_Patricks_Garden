@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n-title="siteTitle"></title>
+    <link rel="icon" href="../assets/logo/favicon_st_patricks.ico" type="image/x-icon">
+    <link rel="stylesheet" href="../css/garden.css">
+    <link rel="stylesheet" href="../css/calendar.css">
+    <script src="../js/config.js"></script>
+    <script src="../i18n/i18n.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div id="videoOverlay">
+        <video id="introVideo" autoplay muted>
+            <source src="../assets/video/entradastp.mp4" type="video/mp4">
+            <span data-i18n="videoUnsupported"></span>
+        </video>
+        <button id="skipButton" data-i18n="skip"></button>
+    </div>
+    
+    <main class="garden-page">
+        <a href="../homepage.html" class="close-btn"><i class="fas fa-home"></i><span data-i18n="gardenBack"></span></a>
+        <section class="garden-intro">
+            <p class="garden-kicker" data-i18n="gardenKicker"></p>
+            <h1 data-i18n="gardenTitle"></h1>
+            <p class="garden-description" data-i18n="gardenDescription"></p>
+            <div class="garden-meta">
+                <span><i class="fas fa-leaf"></i> <span data-i18n="gardenOpenAir"></span></span>
+                <span><i class="fas fa-music"></i> <span data-i18n="gardenLiveNights"></span></span>
+                <span><i class="fas fa-beer-mug-empty"></i> <span data-i18n="gardenGoodPints"></span></span>
+            </div>
+        </section>
+
+        <section class="garden-actions" aria-label="Garden information">
+            <div class="grid-item gallery-tile">
+                <span class="tile-number">01</span>
+                <a class="btn" data-gallery-key="seeTheSpace"><i class="fa-regular fa-image"></i><strong data-i18n="seeSpace"></strong><small data-i18n="gallery"></small></a>
+            </div>
+            <div class="grid-item events-tile">
+                <span class="tile-number">02</span>
+                <a id="showEvents" class="btn"><i class="fa-solid fa-bookmark"></i><strong data-i18n="whatsOn"></strong><small data-i18n="events"></small></a>
+            </div>
+            <div class="grid-item gallery-tile gallery-secondary">
+                <span class="tile-number">03</span>
+                <a class="btn" data-gallery-key="gallery"><i class="fas fa-folder"></i><strong data-i18n="takeLook"></strong><small data-i18n="morePhotos"></small></a>
+            </div>
+            <div class="grid-item calendar-tile">
+                <span class="tile-number">04</span>
+                <div class="calendar-icon">
+                    <a id="showCalendar" class="btn"><i class="fa-solid fa-book"></i><strong data-i18n="planVisit"></strong><small data-i18n="availability"></small></a>
+                </div>
+            </div>
+        </section>
+
+        <section id="eventsSection" class="garden-detail events-detail">
+            <div class="detail-heading">
+                <p class="garden-kicker" data-i18n="whatsOnKicker"></p>
+                <h2 data-i18n="whatsOnTitle"></h2>
+                <button class="detail-close" id="hideEvents" type="button" data-i18n="closeSection"></button>
+            </div>
+            <div id="eventList"></div>
+        </section>
+
+        <section id="calendarSection" class="garden-detail calendar-detail">
+            <div class="detail-heading">
+                <p class="garden-kicker" data-i18n="planVisitKicker"></p>
+                <h2 data-i18n="planVisitTitle"></h2>
+                <button class="detail-close" id="hideCalendar" type="button" data-i18n="closeSection"></button>
+            </div>
+            <div id="calendarContainer">
+                <div class="calendar-header">
+                    <button id="previousMonth" type="button" data-i18n-aria-label="previousMonth">&lsaquo;</button>
+                    <strong id="calendarMonthLabel"></strong>
+                    <button id="nextMonth" type="button" data-i18n-aria-label="nextMonth">&rsaquo;</button>
+                </div>
+                <div id="calendar"></div>
+                <div class="slot-picker">
+                    <div class="slot-picker-heading">
+                        <p class="garden-kicker" data-i18n="chooseDate"></p>
+                        <strong id="selectedDateLabel" data-i18n="selectAvailableDay"></strong>
+                    </div>
+                    <div id="timeSlots" class="time-slots"></div>
+                    <p id="slotMessage" class="calendar-message" data-i18n="chooseGreenDay"></p>
+                </div>
+                <div class="legend">
+                    <div class="legend-item">
+                        <div class="legend-color legend-available"></div>
+                        <span data-i18n="available"></span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color legend-booked"></div>
+                        <span data-i18n="unavailable"></span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color legend-half-booked"></div>
+                        <span data-i18n="partlyAvailable"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="reservation-panel">
+                <div>
+                    <p class="garden-kicker" data-i18n="requestSpace"></p>
+                    <h3 data-i18n="gatheringTitle"></h3>
+                    <p class="reservation-note" data-i18n="approvalNote"></p>
+                </div>
+                <form id="reservationForm" class="reservation-form">
+                    <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;opacity:0">
+                    <label><span data-i18n="name"></span><input name="name" required autocomplete="name"></label>
+                    <label><span data-i18n="email"></span><input name="email" type="email" required autocomplete="email"></label>
+                    <label><span data-i18n="phone"></span><input name="phone" required autocomplete="tel"></label>
+                    <label><span data-i18n="expectedGuests"></span><input name="guests" type="number" min="1" max="300" required></label>
+                    <label><span data-i18n="date"></span><input id="reservationDate" name="date" type="date" required readonly></label>
+                    <label><span data-i18n="startTime"></span><input id="startTime" name="startTime" type="time" min="08:00" max="23:59" required readonly></label>
+                    <label><span data-i18n="endTime"></span><input id="endTime" name="endTime" type="time" min="00:00" max="23:59" required readonly></label>
+                    <label><span data-i18n="houseDrinks"></span>
+                        <select id="houseDrinksToggle" name="houseDrinks"><option value="no" data-i18n="no"></option><option value="yes" data-i18n="yes"></option></select>
+                    </label>
+                    <div id="drinksPicker" class="form-wide drinks-picker" hidden>
+                        <label><span data-i18n="searchDrinks"></span><input id="drinkSearch" type="search" data-i18n-placeholder="drinkSearchPlaceholder"></label>
+                        <div id="drinkItems" class="drink-suggestions" aria-live="polite"></div>
+                        <p class="drink-instructions" data-i18n="drinkSelectionInstructions"></p>
+                        <div id="configuredDrinks" class="drink-items"></div>
+                    </div>
+                    <div class="form-wide service-selection">
+                        <label class="service-mode-label">
+                            <span data-i18n="serviceSelectionMode"></span>
+                            <select id="serviceSelectionMode" name="serviceSelectionMode">
+                                <option value="custom" data-i18n="customServicesOption"></option>
+                                <option value="bundle" data-i18n="bundleOption"></option>
+                            </select>
+                        </label>
+                        <input id="selectedBundleId" name="bundleId" type="hidden">
+                        <div id="bundlePicker" class="bundle-picker" hidden></div>
+                        <div id="servicesPicker" class="services-picker"></div>
+                    </div>
+                    <label class="form-wide"><span data-i18n="description"></span><textarea name="description" rows="4" data-i18n-placeholder="descriptionPlaceholder"></textarea></label>
+                    <section class="reservation-receipt" aria-labelledby="receiptTitle">
+                        <div class="receipt-heading">
+                            <div>
+                                <p class="garden-kicker" data-i18n="receiptKicker"></p>
+                                <h4 id="receiptTitle" data-i18n="receiptTitle"></h4>
+                                <p data-i18n="dummyPricing"></p>
+                            </div>
+                            <div class="receipt-total">
+                                <span data-i18n="estimatedTotal"></span>
+                                <strong id="estimateTotal">0.00 €</strong>
+                                <small id="estimateHours">0 h</small>
+                            </div>
+                        </div>
+                        <div class="receipt-schedule" aria-live="polite">
+                            <p><span data-i18n="date"></span><strong id="estimateDate">—</strong></p>
+                            <p><span data-i18n="bookingTime"></span><strong id="estimateTime">—</strong></p>
+                        </div>
+                        <div id="estimateBreakdown" class="estimate-breakdown"></div>
+                    </section>
+                    <button class="reservation-submit" type="submit" data-i18n="requestDate"></button>
+                    <p id="reservationStatus" class="form-status" role="status"></p>
+                </form>
+            </div>
+        </section>
+    </main>
+    <footer class="garden-footer" data-site-footer></footer>
+    
+    <div id="galleryModal" class="modal">
+        <span class="close">&times;</span>
+        <div class="modal-content">
+            <div class="gallery-preview" aria-label="Gallery thumbnails"></div>
+            <p class="gallery-message" hidden></p>
+            <div class="gallery-full">
+                <button class="prev-btn">&#10094;</button>
+                <img class="full-image" alt="">
+                <button class="next-btn">&#10095;</button>
+            </div>
+        </div>
+    </div>
+
+    <dialog id="bookingConfirmation" class="booking-confirmation" aria-labelledby="bookingConfirmationTitle">
+        <div class="confirmation-content">
+            <button id="closeBookingConfirmation" class="confirmation-close" type="button" data-i18n="closeConfirmation"></button>
+            <p class="garden-kicker" data-i18n="confirmationKicker"></p>
+            <h2 id="bookingConfirmationTitle" data-i18n="bookingSentTitle"></h2>
+            <p data-i18n="bookingSentMessage"></p>
+            <section class="confirmation-receipt" aria-labelledby="confirmationReceiptTitle">
+                <h3 id="confirmationReceiptTitle" data-i18n="receiptTitle"></h3>
+                <div id="confirmationDetails" class="confirmation-details"></div>
+                <div id="confirmationBreakdown" class="estimate-breakdown"></div>
+            </section>
+        </div>
+    </dialog>
+    
+    
+    <script src="https://apis.google.com/js/api.js?onload=handleClientLoad"></script>
+    <script src="../js/loading.js"></script>
+    <script src="../js/gallery.js"></script>
+    <script src="../js/finalcalendar.js"></script>
+    <script src="../js/events.js"></script>
+    <script src="../js/intro.js"></script>
+    
+</body>
+</html>

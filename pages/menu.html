@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n-title="siteTitle"></title>
+    <link rel="icon" href="../assets/logo/favicon_st_patricks.ico" type="image/x-icon">
+    <link rel="stylesheet" href="../css/styles.css">
+    <script src="../js/config.js"></script>
+    <script src="../i18n/i18n.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header data-site-header></header>
+
+    <main>
+        <div class="container">
+            <section id="drinks-menu" class="menu-section">
+                <div class="card">
+
+                    <div id="dynamicDrinks" class="drinks" aria-live="polite"></div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer data-site-footer></footer>
+    <script>
+        const menuUrl = window.ST_PATRICKS_CONFIG?.googleAppsScriptUrl || '';
+        const menuContainer = document.getElementById('dynamicDrinks');
+        const fallbackImage = '../assets/drinks/guiness.jpg';
+
+        function buildProductCard(product) {
+            const card = document.createElement('article');
+            card.className = 'drink';
+
+            const imageWrap = document.createElement('div');
+            imageWrap.className = 'drink-image';
+            const image = document.createElement('img');
+            image.src = product.imageUrl || fallbackImage;
+            image.alt = product.name;
+            image.loading = 'lazy';
+            image.addEventListener('error', () => { image.src = fallbackImage; }, { once: true });
+            imageWrap.appendChild(image);
+
+            const info = document.createElement('div');
+            info.className = 'drink-info';
+            const title = document.createElement('h3');
+            title.textContent = product.name;
+            const description = document.createElement('p');
+            description.textContent = product.description || '';
+
+            info.append(title, description);
+            card.append(imageWrap, info);
+            return card;
+        }
+
+        async function loadMenu() {
+            await window.whenSiteLocaleReady?.();
+            if (!menuContainer) return;
+            menuContainer.innerHTML = `<p class="calendar-message">${t('menuLoading')}</p>`;
+            if (!menuUrl) {
+                menuContainer.innerHTML = `<p class="calendar-message">${t('menuUnavailable')}</p>`;
+                return;
+            }
+            try {
+                const response = await fetch(`${menuUrl}?action=menuPricing&lang=${encodeURIComponent(window.getSiteLocale?.() || 'en')}`);
+                const data = await response.json();
+                if (!response.ok || !data.ok) throw new Error(data.error || 'Menu indisponível.');
+                const allCategories = data.pricing.categories || [];
+                const inactive = new Set(allCategories.filter(item => item.active === false).map(item => item.name));
+                const products = (data.pricing.drinks || []).filter(item => item.showInMenu !== false && !inactive.has(item.category));
+                const categories = allCategories.filter(item => item.active !== false).sort((a, b) => Number(a.order) - Number(b.order));
+                const grouped = new Map(categories.map(category => [category.name, []]));
+                products.forEach(product => {
+                    const category = product.category || 'Geral';
+                    if (!grouped.has(category)) grouped.set(category, []);
+                    grouped.get(category).push(product);
+                });
+                menuContainer.innerHTML = '';
+                grouped.forEach((items, category) => {
+                    if (!items.length) return;
+                    const section = document.createElement('section');
+                    section.className = 'menu-category';
+                    const heading = document.createElement('h2');
+                    heading.textContent = category;
+                    const grid = document.createElement('div');
+                    grid.className = 'menu-grid';
+                    items.forEach(product => grid.appendChild(buildProductCard(product)));
+                    section.append(heading, grid);
+                    menuContainer.appendChild(section);
+                });
+                if (!menuContainer.children.length) {
+                    menuContainer.innerHTML = `<p class="calendar-message">${t('menuEmpty')}</p>`;
+                }
+            } catch (error) {
+                console.warn('O menu dinâmico não está disponível.', error);
+                menuContainer.innerHTML = `<p class="calendar-message">${t('menuError')}</p>`;
+            }
+        }
+        loadMenu();
+    </script>
+</body>
+</html>

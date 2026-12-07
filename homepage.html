@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n-title="siteTitle"></title>
+    <link rel="icon" href="assets/logo/favicon_st_patricks.ico" type="image/x-icon">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/config.js"></script>
+    <script src="i18n/i18n.js"></script>
+</head>
+<body>
+    <!-- Símbolos reutilizáveis (flor e folha) para as trepadeiras do botão -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+            <symbol id="flower" viewBox="0 0 20 20">
+                <g fill="#f1c3a6" stroke="#d99a78" stroke-width=".4">
+                    <circle cx="10" cy="4.5" r="4.2"/>
+                    <circle cx="15.2" cy="8.3" r="4.2"/>
+                    <circle cx="13.2" cy="14.4" r="4.2"/>
+                    <circle cx="6.8" cy="14.4" r="4.2"/>
+                    <circle cx="4.8" cy="8.3" r="4.2"/>
+                </g>
+                <circle cx="10" cy="10" r="2.6" fill="#c62828"/>
+            </symbol>
+            <symbol id="leaf" viewBox="0 0 16 8">
+                <path d="M0 4C4-1 11-1 16 4 11 9 4 9 0 4Z" fill="#5a9a68"/>
+            </symbol>
+        </defs>
+    </svg>
+
+    <header data-site-header></header>
+
+    <main>
+        <div class="container">
+            <section class="hero">
+                <div class="hero-copy">
+                    <p class="eyebrow" data-i18n="homeEyebrow"></p>
+                    <h2 data-i18n="homeTitle"></h2>
+                    <p data-i18n="homeDescription"></p>
+                    <a class="button button-garden" href="pages/garden.html">
+                        <span data-i18n="homeMenuButton"></span>
+
+                        <!-- Trepadeira canto superior direito -->
+                        <svg class="vine vine-tr" viewBox="0 0 110 80" aria-hidden="true">
+                            <path class="stem" pathLength="1"
+                                  d="M20 24C36 34 50 22 66 32S84 40 80 56C77 66 66 66 68 58"/>
+                            <g class="leaf" style="--d:1.0s"><use href="#leaf" x="28" y="22" width="13" height="7" transform="rotate(-35 28 22)"/></g>
+                            <g class="leaf" style="--d:1.2s"><use href="#leaf" x="48" y="30" width="13" height="7" transform="rotate(40 48 30)"/></g>
+                            <g class="leaf" style="--d:1.5s"><use href="#leaf" x="78" y="40" width="13" height="7" transform="rotate(70 78 40)"/></g>
+                            <g class="bloom" style="--d:1.3s"><use href="#flower" x="22" y="14" width="16" height="16"/></g>
+                            <g class="bloom" style="--d:1.6s"><use href="#flower" x="58" y="22" width="14" height="14"/></g>
+                            <g class="bloom" style="--d:1.9s"><use href="#flower" x="72" y="50" width="16" height="16"/></g>
+                        </svg>
+
+                        <!-- Trepadeira canto inferior esquerdo (rodada por CSS) -->
+                        <svg class="vine vine-bl" viewBox="0 0 110 80" aria-hidden="true">
+                            <path class="stem" pathLength="1"
+                                  d="M20 24C36 34 50 22 66 32S84 40 80 56C77 66 66 66 68 58"/>
+                            <g class="leaf" style="--d:1.2s"><use href="#leaf" x="28" y="22" width="13" height="7" transform="rotate(-35 28 22)"/></g>
+                            <g class="leaf" style="--d:1.4s"><use href="#leaf" x="48" y="30" width="13" height="7" transform="rotate(40 48 30)"/></g>
+                            <g class="leaf" style="--d:1.7s"><use href="#leaf" x="78" y="40" width="13" height="7" transform="rotate(70 78 40)"/></g>
+                            <g class="bloom" style="--d:1.5s"><use href="#flower" x="22" y="14" width="16" height="16"/></g>
+                            <g class="bloom" style="--d:1.8s"><use href="#flower" x="58" y="22" width="14" height="14"/></g>
+                            <g class="bloom" style="--d:2.1s"><use href="#flower" x="72" y="50" width="16" height="16"/></g>
+                        </svg>
+                    </a>
+                </div>
+                <div class="hero-image" role="img" data-i18n-aria-label="homeImageAlt"></div>
+            </section>
+        </div>
+    </main>
+
+    <footer data-site-footer></footer>
+</body>
+</html>

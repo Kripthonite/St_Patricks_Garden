@@ -1,0 +1,16 @@
+/* Basic Map Styling */
+#map {
+    background-color: #000000; /* Black background for night mode */
+  }
+  
+  /* Custom Marker Styling */
+  .custom-marker {
+    /* Your custom marker styles here */
+    background-color: #ffffff; /* Example: White marker */
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    position: absolute;
+    transform: translate(-50%, -50%);
+  }
+  
